@@ -1,0 +1,1307 @@
+/* ==========================================================================
+   Kinesio Rehab Physiotherapy & Chiropractic Clinic
+   Indoor Navigation Guide & Printable Flyer Stylesheet
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Cohesive Premium Wellness Brand Palette */
+  --primary: #0f3321;         /* Luxury Deep Emerald Green */
+  --primary-rgb: 15, 51, 33;
+  --secondary: #244a35;       /* Elegant Sage Green */
+  --accent: #cfa564;          /* Champagne Gold */
+  --accent-light: #f5efe4;    /* Soft Champagne Cream */
+  --text-dark: #1a2b22;       /* Slate Forest Charcoal (High Contrast) */
+  --text-muted: #4e6156;      /* Muted Sage */
+  --text-light: #fcfbfa;      /* Off-White */
+  --bg-gradient: linear-gradient(180deg, #faf9f6 0%, #f1efe9 100%);
+  --card-bg: #ffffff;
+  --card-border: rgba(15, 51, 33, 0.08);
+  --glass-shadow: 0 10px 30px rgba(15, 51, 33, 0.04);
+  --hover-shadow: 0 15px 35px rgba(15, 51, 33, 0.08);
+  
+  /* Fonts & Transitions */
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.2s ease;
+  --border-radius-sm: 8px;
+  --border-radius-md: 16px;
+  --border-radius-lg: 24px;
+}
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  font-family: var(--font-body);
+  color: var(--text-dark);
+  background: var(--bg-gradient);
+  min-height: 100vh;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-heading);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* Sticky Action Bar for Mobile Accessibility (Call & Map Only) */
+.sticky-action-bar {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  background: rgba(15, 51, 33, 0.96);
+  backdrop-filter: blur(10px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border-bottom: 1.5px solid var(--accent);
+}
+
+.sticky-btn {
+  padding: 15px 8px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-light);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--transition-fast);
+}
+
+.btn-call {
+  background: transparent;
+  color: #ffffff;
+}
+
+.btn-call:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.btn-map {
+  background: transparent;
+  color: var(--accent);
+  border-left: 1px solid rgba(207, 165, 100, 0.2);
+}
+
+.btn-map:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.sticky-btn svg {
+  flex-shrink: 0;
+}
+
+/* Scrolling Progress Bar */
+.scroll-progress-container {
+  position: fixed;
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: 3px;
+  background: rgba(15, 51, 33, 0.1);
+  z-index: 999;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--secondary));
+  transition: width 0.1s ease-out;
+}
+
+@media (min-width: 768px) {
+  .scroll-progress-container {
+    display: none !important;
+  }
+}
+
+/* Page Layout & Container */
+.app-container {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: transparent;
+  padding: 68px 16px 24px;
+}
+
+/* Header & Clinic Branding (Mobile Only) */
+header.clinic-header {
+  text-align: center;
+  padding: 24px 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--glass-shadow);
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+header.clinic-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.clinic-logo {
+  height: 44px;
+  width: auto;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(15, 51, 33, 0.1);
+}
+
+.clinic-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.clinic-title span {
+  color: var(--secondary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: block;
+  margin-top: 1px;
+}
+
+.clinic-subtitle {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* Intro Alert Card */
+.intro-alert-card {
+  background: var(--accent-light);
+  border: 1px solid var(--accent);
+  border-radius: var(--border-radius-sm);
+  padding: 14px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.alert-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.alert-heading {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 2px;
+}
+
+.alert-text {
+  font-size: 0.85rem;
+  color: var(--text-dark);
+  line-height: 1.4;
+}
+
+/* Timeline Vertical Journey Layout */
+.timeline-container {
+  position: relative;
+  padding-left: 36px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* The continuous timeline gradient line */
+.timeline-container::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--primary) 0%, var(--accent) 70%, var(--secondary) 100%);
+  border-radius: 2px;
+}
+
+.timeline-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-badge {
+  position: absolute;
+  left: -36px;
+  top: 4px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  border: 3px solid var(--primary);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.95rem;
+  z-index: 2;
+  box-shadow: 0 3px 8px rgba(15, 51, 33, 0.08);
+  transition: var(--transition-fast);
+}
+
+.timeline-badge-arrival {
+  border-color: var(--accent);
+  color: var(--primary);
+  background: var(--accent-light);
+}
+
+.timeline-step:hover .timeline-badge {
+  background: var(--primary);
+  color: var(--text-light);
+  transform: scale(1.1);
+}
+
+.timeline-step:hover .timeline-badge-arrival {
+  background: var(--accent);
+  color: var(--primary);
+}
+
+.timeline-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--glass-shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition-smooth);
+}
+
+.timeline-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: var(--hover-shadow);
+}
+
+.timeline-card-arrival {
+  border: 2px solid var(--accent);
+}
+
+.card-img-wrapper {
+  width: 100%;
+  height: auto; /* Fully flexible height to show 100% of images */
+  overflow: hidden;
+  position: relative;
+  background: #ffffff;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.card-img {
+  width: 100%;
+  height: auto; /* Scales proportionally, no cropping, no letterboxing */
+  display: block;
+}
+
+.card-content {
+  padding: 18px 20px;
+}
+
+.card-step-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.card-step-text {
+  font-size: 0.92rem;
+  color: var(--text-dark);
+  line-height: 1.5;
+}
+
+/* Step Direction Flow Indicator */
+.step-scroll-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 16px;
+  animation: bounce 2s infinite;
+}
+
+.step-scroll-prompt svg {
+  stroke-width: 3px;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-4px);
+  }
+  60% {
+    transform: translateY(-2px);
+  }
+}
+
+/* Mobile Bottom Actions Section (Minimal Save & Share) */
+.bottom-actions-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--glass-shadow);
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.bottom-actions-title {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid rgba(15, 51, 33, 0.06);
+  padding-bottom: 6px;
+}
+
+.bottom-actions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bottom-btn {
+  padding: 12px 14px;
+  border-radius: var(--border-radius-sm);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.88rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  border: 1px solid transparent;
+}
+
+.btn-pdf-bottom {
+  background: var(--accent-light);
+  color: var(--primary);
+  border: 1px solid var(--accent);
+}
+
+.btn-pdf-bottom:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-img-bottom {
+  background: var(--accent-light);
+  color: var(--primary);
+  border: 1px solid var(--accent);
+}
+
+.btn-img-bottom:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-share-bottom {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.btn-share-bottom:hover {
+  background: var(--secondary);
+}
+
+/* Info Box / Address Footer (Mobile Only) */
+.info-footer {
+  text-align: center;
+  padding: 20px 16px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--glass-shadow);
+}
+
+.working-hours-note {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 2px;
+}
+
+.address-note {
+  line-height: 1.4;
+  color: var(--text-dark);
+  margin-top: 4px;
+}
+
+.info-footer a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 700;
+  border-bottom: 1.5px solid var(--accent);
+}
+
+/* ==========================================================================
+   DESKTOP SPLIT-SCREEN LAYOUT & SIDEBAR STYLES (index.html)
+   ========================================================================== */
+
+.main-layout-grid {
+  display: block;
+}
+
+.clinic-sidebar {
+  display: none; /* Hidden on mobile */
+}
+
+@media (min-width: 768px) {
+  .app-container {
+    max-width: 960px;
+    padding: 40px 24px;
+  }
+
+  .main-layout-grid {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: 36px;
+    align-items: start;
+  }
+
+  .clinic-sidebar {
+    display: block;
+    position: sticky;
+    top: 40px;
+    z-index: 10;
+  }
+
+  .mobile-header-only,
+  .mobile-footer-only,
+  .sticky-action-bar,
+  .bottom-actions-card {
+    display: none !important;
+  }
+}
+
+/* Sidebar Branding Card */
+.sidebar-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--glass-shadow);
+  padding: 28px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+.sidebar-logo {
+  height: 52px;
+  width: auto;
+  border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(15, 51, 33, 0.1);
+  margin-bottom: 16px;
+}
+
+.sidebar-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+
+.sidebar-subtitle {
+  font-size: 0.92rem;
+  color: var(--secondary);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 2px;
+}
+
+.sidebar-clinician {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: rgba(15, 51, 33, 0.06);
+  margin: 16px 0;
+}
+
+.sidebar-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.sidebar-info strong {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--secondary);
+  margin-bottom: 2px;
+}
+
+.sidebar-info p {
+  font-size: 0.85rem;
+  color: var(--text-dark);
+  line-height: 1.4;
+}
+
+/* Desktop Sidebar Actions Stack */
+.sidebar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar-btn {
+  padding: 11px 14px;
+  border-radius: var(--border-radius-sm);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.88rem;
+  text-align: center;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--transition-fast);
+  border: 1px solid transparent;
+}
+
+.btn-call-sidebar {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.btn-call-sidebar:hover {
+  background: var(--secondary);
+  transform: translateY(-1px);
+}
+
+.btn-map-sidebar {
+  background: var(--accent);
+  color: var(--primary);
+}
+
+.btn-map-sidebar:hover {
+  background: #c59b52;
+  transform: translateY(-1px);
+}
+
+.btn-pdf-sidebar {
+  background: var(--accent-light);
+  color: var(--primary);
+  border: 1px solid var(--accent);
+}
+
+.btn-pdf-sidebar:hover {
+  background: var(--accent);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-img-sidebar {
+  background: var(--accent-light);
+  color: var(--primary);
+  border: 1px solid var(--accent);
+}
+
+.btn-img-sidebar:hover {
+  background: var(--accent);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-share-sidebar {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.btn-share-sidebar:hover {
+  background: rgba(15, 51, 33, 0.05);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   CANVA-STYLE PDF INFOGRAPHIC FLYER (flyer.html)
+   ========================================================================== */
+
+.flyer-body {
+  background: #f1efe9;
+  padding: 24px;
+}
+
+.flyer-container {
+  max-width: 860px;
+  min-height: 1040px; /* Proportional full-page height for screen view (PNG) */
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 10px 40px rgba(15, 51, 33, 0.06);
+  border: 1px solid var(--card-border);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.flyer-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+}
+
+.flyer-layout {
+  display: flex;
+  gap: 32px;
+  flex-grow: 1;
+}
+
+/* Left Column: Sidebar Details */
+.flyer-sidebar {
+  width: 32%;
+  flex-shrink: 0;
+  border-right: 1.5px solid rgba(15, 51, 33, 0.08);
+  padding-right: 24px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.flyer-logo-box {
+  background: var(--accent-light);
+  padding: 8px;
+  border-radius: 6px;
+  align-self: flex-start;
+  margin-bottom: 14px;
+  display: inline-block;
+}
+
+.flyer-logo {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
+.flyer-brand-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+
+.flyer-brand-subtitle {
+  font-size: 0.9rem;
+  color: var(--secondary);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 2px;
+}
+
+.flyer-clinician-name {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.flyer-divider {
+  height: 1px;
+  background: rgba(15, 51, 33, 0.08);
+  margin-bottom: 16px;
+}
+
+.flyer-info-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.flyer-info-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.flyer-info-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--secondary);
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.flyer-info-value {
+  font-size: 0.82rem;
+  color: var(--text-dark);
+  line-height: 1.4;
+}
+
+.flyer-qr-box {
+  margin-top: auto;
+  background: var(--accent-light);
+  border: 1px solid var(--accent);
+  border-radius: var(--border-radius-md);
+  padding: 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.flyer-qr-wrapper {
+  background: #ffffff;
+  padding: 6px;
+  border-radius: 4px;
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  margin-bottom: 8px;
+}
+
+.flyer-qr-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.flyer-qr-caption {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--primary);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.flyer-qr-subtext {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+}
+
+/* Right Column: Main Content Map Grid */
+.flyer-main-content {
+  width: 68%;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.flyer-main-title {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.flyer-main-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  line-height: 1.4;
+}
+
+.flyer-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr); /* Equal rows for symmetric vertical stretch */
+  gap: 20px;
+  flex-grow: 1;
+}
+
+.flyer-step-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 51, 33, 0.08);
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 10px rgba(15, 51, 33, 0.02);
+  height: 100%;
+}
+
+.flyer-step-card-arrival {
+  border: 1.5px solid var(--accent);
+  background: var(--accent-light);
+}
+
+/* Flexbox layouts to align content nicely */
+.flyer-step-img-wrapper {
+  position: relative;
+  width: 100%;
+  height: 210px; /* High-utilization height in screen mode */
+  background: #ffffff;
+  border-bottom: 1px solid rgba(15, 51, 33, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.flyer-step-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain; /* Shows 100% of image with NO cropping */
+  display: block;
+}
+
+.flyer-step-num-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.8rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+  z-index: 2;
+}
+
+.flyer-step-card-arrival .flyer-step-num-badge {
+  background: var(--primary);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.flyer-step-info {
+  padding: 14px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.flyer-step-card-title {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.flyer-step-card-text {
+  font-size: 0.76rem;
+  color: var(--text-dark);
+  line-height: 1.4;
+}
+
+/* Actions Section (Hidden on Print) */
+.flyer-actions {
+  margin-top: 24px;
+  border-top: 1px solid rgba(15, 51, 33, 0.08);
+  padding-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.btn-print {
+  padding: 11px 20px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--border-radius-sm);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 10px rgba(15, 51, 33, 0.15);
+  transition: var(--transition-fast);
+}
+
+.btn-print:hover {
+  background: var(--secondary);
+}
+
+.btn-back-home {
+  padding: 11px 20px;
+  background: #f1efe9;
+  color: var(--text-dark);
+  border: 1px solid rgba(15, 51, 33, 0.1);
+  border-radius: var(--border-radius-sm);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-back-home:hover {
+  background: #e6e4de;
+}
+
+/* ==========================================================================
+   PRINT MEDIA RULES (For A4 PDF / Paper Output)
+   ========================================================================== */
+
+@media print {
+  /* Suppress default headers and footers, enforce strict single-page limit */
+  @page {
+    size: A4 portrait;
+    margin: 8mm 10mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    height: 100vh !important;
+    min-height: 100vh !important;
+    overflow: hidden !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .flyer-body {
+    padding: 0 !important;
+    height: 100vh !important;
+    overflow: hidden !important;
+  }
+
+  .flyer-container {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  .flyer-container::before {
+    display: block !important;
+    height: 5px !important;
+  }
+
+  /* Force Horizontal Two-Column Split in Print and fill vertical A4 height */
+  .flyer-layout {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 28px !important;
+    height: 260mm !important; /* Safe height to fill exactly 1 A4 page with large elements */
+    max-height: 260mm !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .flyer-sidebar {
+    width: 28% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    border-right: 1.5px solid rgba(15, 51, 33, 0.12) !important;
+    padding-right: 20px !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .flyer-logo-box {
+    margin-bottom: 18px !important;
+    padding: 10px !important;
+  }
+
+  .flyer-logo {
+    height: 50px !important;
+  }
+
+  .flyer-brand-title {
+    font-size: 1.9rem !important;
+    margin-bottom: 4px !important;
+  }
+
+  .flyer-brand-subtitle {
+    font-size: 1rem !important;
+    margin-bottom: 4px !important;
+  }
+
+  .flyer-clinician-name {
+    font-size: 0.85rem !important;
+    margin-bottom: 20px !important;
+  }
+
+  .flyer-info-section {
+    gap: 16px !important;
+  }
+
+  .flyer-info-label {
+    font-size: 0.75rem !important;
+    margin-bottom: 3px !important;
+  }
+
+  .flyer-info-value {
+    font-size: 0.9rem !important;
+    line-height: 1.45 !important;
+  }
+
+  .flyer-qr-box {
+    padding: 16px !important;
+  }
+
+  .flyer-qr-wrapper {
+    width: 100px !important;
+    height: 100px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .flyer-qr-caption {
+    font-size: 0.8rem !important;
+  }
+
+  .flyer-qr-subtext {
+    font-size: 0.7rem !important;
+  }
+
+  .flyer-main-content {
+    width: 72% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .flyer-main-title {
+    font-size: 2rem !important;
+    margin-bottom: 6px !important;
+  }
+
+  .flyer-main-subtitle {
+    font-size: 1rem !important;
+    margin-bottom: 24px !important;
+  }
+
+  /* Force 2x2 grid in print mode to fill layout height equally with larger gaps */
+  .flyer-steps-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    grid-template-rows: repeat(2, 1fr) !important; 
+    gap: 20px !important;
+    flex-grow: 1 !important;
+  }
+
+  .flyer-step-card {
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    box-shadow: 0 4px 10px rgba(15, 51, 33, 0.04) !important;
+  }
+
+  .flyer-step-img-wrapper {
+    height: 210px !important; /* Huge images utilizing the card width fully! */
+    background: #ffffff !important;
+    flex-shrink: 0 !important;
+    border-bottom: 1px solid rgba(15, 51, 33, 0.06) !important;
+  }
+
+  .flyer-step-info {
+    padding: 16px !important;
+    flex-grow: 1 !important;
+  }
+
+  .flyer-step-card-title {
+    font-size: 1.1rem !important;
+    margin-bottom: 6px !important;
+  }
+
+  .flyer-step-card-text {
+    font-size: 0.85rem !important;
+    line-height: 1.45 !important;
+  }
+
+  .flyer-actions {
+    display: none !important;
+  }
+
+  a[href]::after {
+    content: none !important;
+  }
+}
+
+/* Mobile Screen Viewport Adjustments for flyer.html */
+@media (max-width: 768px) {
+  .flyer-body {
+    padding: 16px 8px;
+  }
+  
+  .flyer-container {
+    padding: 24px 16px;
+    border-radius: var(--border-radius-md);
+    min-height: auto; /* Allow auto height on mobile screen views */
+  }
+
+  .flyer-layout {
+    flex-direction: column;
+    gap: 20px;
+    height: auto !important;
+  }
+
+  .flyer-sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid rgba(15, 51, 33, 0.08);
+    padding-right: 0;
+    padding-bottom: 20px;
+    height: auto !important;
+  }
+
+  .flyer-logo-box {
+    align-self: center;
+  }
+
+  .flyer-brand-title,
+  .flyer-brand-subtitle,
+  .flyer-clinician-name {
+    text-align: center;
+  }
+
+  .flyer-info-section {
+    align-items: center;
+    text-align: center;
+  }
+
+  .flyer-qr-box {
+    margin-top: 14px;
+    max-width: 240px;
+    align-self: center;
+    width: 100%;
+  }
+
+  .flyer-main-content {
+    width: 100%;
+    height: auto !important;
+  }
+
+  .flyer-main-title,
+  .flyer-main-subtitle {
+    text-align: center;
+  }
+
+  .flyer-steps-grid {
+    grid-template-columns: 1fr; /* Single column on mobile screens */
+    grid-template-rows: auto !important;
+    gap: 16px;
+    flex-grow: 0 !important;
+  }
+
+  .flyer-step-img-wrapper {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .flyer-actions {
+    justify-content: center;
+  }
+}

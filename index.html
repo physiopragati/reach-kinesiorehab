@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="One-page scrollable visual indoor navigation guide for Kinesio Rehab Physiotherapy & Chiropractic Clinic at Unitech Arcadia Market, Sector 49, Gurugram. Designed for absolute ease of use.">
+  <title>Easy Walking Guide | Kinesio Rehab Physiotherapy & Chiropractic Clinic</title>
+
+  <!-- OpenGraph Metadata for Rich WhatsApp Previews -->
+  <meta property="og:title" content="Kinesio Rehab Clinic - Simple Walking Guide">
+  <meta property="og:description" content="Step-by-step visual scrolling guide to reach our clinic on the 1st Floor, Arcadia Market, Gurugram. No complex navigation.">
+  <meta property="og:image" content="images/logo.png">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon / Brand Touch -->
+  <link rel="icon" type="image/png" href="images/logo.png">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sticky Action Bar for Mobile (Call & Driving Location Only) -->
+  <div class="sticky-action-bar">
+    <a href="tel:+919592153824" class="sticky-btn btn-call" aria-label="Call Clinic">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+      Call Clinic
+    </a>
+    <a href="https://maps.app.goo.gl/JuPinUPD4fLVTzyy6" target="_blank" rel="noopener" class="sticky-btn btn-map" aria-label="Open Driving Map">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"></circle><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"></path></svg>
+      Driving Location
+    </a>
+  </div>
+
+  <!-- Scrolling progress bar for mobile -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar" id="progress-bar"></div>
+  </div>
+
+  <div class="app-container">
+    
+    <div class="main-layout-grid">
+      
+      <!-- Left Column: Sticky Clinic Branding & Actions Sidebar (Desktop Only) -->
+      <aside class="clinic-sidebar">
+        <div class="sidebar-card">
+          <img src="images/logo.png" alt="Kinesio Rehab Logo" class="sidebar-logo">
+          <h1 class="sidebar-title">Kinesio Rehab</h1>
+          <p class="sidebar-subtitle">Physiotherapy &amp; Chiropractic Clinic</p>
+          <p class="sidebar-clinician">Dr. Pragati Singh (PT)</p>
+          
+          <div class="sidebar-divider"></div>
+          
+          <div class="sidebar-info">
+            <div>
+              <strong>Working Hours</strong>
+              <p>Mon-Sat: 9am – 8pm<br>Sun: 10am – 2:30pm</p>
+            </div>
+            <div style="margin-top: 12px;">
+              <strong>Address</strong>
+              <p style="line-height: 1.45;">Suite A-126, 1st Floor, Unitech Arcadia Market, South City-II, Sector 49, Gurugram, Haryana</p>
+            </div>
+          </div>
+          
+          <div class="sidebar-divider"></div>
+          
+          <div class="sidebar-actions">
+            <a href="tel:+919592153824" class="sidebar-btn btn-call-sidebar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              Call Clinic
+            </a>
+            <a href="https://maps.app.goo.gl/JuPinUPD4fLVTzyy6" target="_blank" rel="noopener" class="sidebar-btn btn-map-sidebar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"></circle><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"></path></svg>
+              Driving Location
+            </a>
+            <a href="Walking_Directions_Kinesio_Rehab.pdf" download="Walking_Directions_Kinesio_Rehab.pdf" class="sidebar-btn btn-pdf-sidebar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              Download PDF Guide
+            </a>
+            <a href="images/Walking_Directions_Flyer.png" download="Walking_Directions_Flyer.png" class="sidebar-btn btn-img-sidebar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+              Save Photo to Gallery
+            </a>
+            <button class="sidebar-btn btn-share-sidebar" id="share-btn-sidebar" aria-label="Share Guide Link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+              Share Guide Link
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Column: Main Timeline Scroll Column -->
+      <div class="main-column">
+        
+        <!-- Mobile Header (Hidden on Desktop) -->
+        <header class="clinic-header mobile-header-only" id="main-header">
+          <div class="logo-container">
+            <img src="images/logo.png" alt="Kinesio Rehab Logo" class="clinic-logo">
+            <h1 class="clinic-title">
+              Kinesio Rehab
+              <span>Physiotherapy &amp; Chiropractic Clinic</span>
+            </h1>
+          </div>
+          <p class="clinic-subtitle">Dr. Pragati Singh (PT)</p>
+        </header>
+
+        <!-- Introductory Banner -->
+        <div class="intro-alert-card">
+          <div class="alert-icon">💡</div>
+          <div>
+            <h2 class="alert-heading">Easy Navigation Guide</h2>
+            <p class="alert-text">Simply <strong>scroll down</strong> to see the real step-by-step photos to reach the clinic door.</p>
+          </div>
+        </div>
+
+        <!-- Scrollable Timeline Stack (Zero clicks required to see all steps) -->
+        <main class="timeline-container">
+      
+          <!-- Step 1 -->
+          <section class="timeline-step">
+            <div class="timeline-badge">1</div>
+            <div class="timeline-card">
+              <div class="card-img-wrapper">
+                <img src="images/entrance.png" alt="Arcadia Market Entrance next to Book Adda" class="card-img">
+              </div>
+              <div class="card-content">
+                <h3 class="card-step-title">Enter Next to Book Adda</h3>
+                <p class="card-step-text">
+                  Go to the main ground-floor entrance of Unitech Arcadia Market. The entrance is situated right next to the <strong>Book Adda</strong> shop.
+                </p>
+                <div class="step-scroll-prompt">
+                  <span>Scroll down for Step 2</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Step 2 -->
+          <section class="timeline-step">
+            <div class="timeline-badge">2</div>
+            <div class="timeline-card">
+              <div class="card-img-wrapper">
+                <img src="images/lift.png" alt="Elevator lobby on the left side" class="card-img">
+              </div>
+              <div class="card-content">
+                <h3 class="card-step-title">Take the Lift on the Left</h3>
+                <p class="card-step-text">
+                  Walk straight inside the entrance corridor. Look immediately to your <strong>left side</strong>, and take the elevator up to the <strong>1st Floor</strong>.
+                </p>
+                <div class="step-scroll-prompt">
+                  <span>Scroll down for Step 3</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Step 3 -->
+          <section class="timeline-step">
+            <div class="timeline-badge">3</div>
+            <div class="timeline-card">
+              <div class="card-img-wrapper">
+                <img src="images/corridor.png" alt="Corridor corridor hallway turning left" class="card-img">
+              </div>
+              <div class="card-content">
+                <h3 class="card-step-title">Turn Left Outside the Lift</h3>
+                <p class="card-step-text">
+                  Exit the elevator on the 1st Floor, <strong>turn left</strong>, and follow the corridor straight ahead.
+                </p>
+                <div class="step-scroll-prompt">
+                  <span>Almost there - Step 4</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Step 4 (Arrival) -->
+          <section class="timeline-step">
+            <div class="timeline-badge timeline-badge-arrival">✓</div>
+            <div class="timeline-card timeline-card-arrival">
+              <div class="card-img-wrapper">
+                <img src="images/clinic_door.png" alt="Kinesio Rehab Clinic Glass Entry Door" class="card-img">
+              </div>
+              <div class="card-content">
+                <h3 class="card-step-title">Arrive at Clinic (Suite A-126)</h3>
+                <p class="card-step-text">
+                  Walk straight to the end of the hallway. You will see our clinic's glass entry door (Suite A-126) with the <strong>Kinesio Rehab</strong> sign. We are expecting you!
+                </p>
+              </div>
+            </div>
+          </section>
+
+        </main>
+
+        <!-- Mobile Save & Share Options Card (Shown only on mobile view) -->
+        <section class="bottom-actions-card mobile-footer-only">
+          <h2 class="bottom-actions-title">Save &amp; Share Guide</h2>
+          <div class="bottom-actions-list">
+            <a href="Walking_Directions_Kinesio_Rehab.pdf" download="Walking_Directions_Kinesio_Rehab.pdf" class="bottom-btn btn-pdf-bottom">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              Download PDF Guide (Printable)
+            </a>
+            <a href="images/Walking_Directions_Flyer.png" download="Walking_Directions_Flyer.png" class="bottom-btn btn-img-bottom">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+              Save Photo to Gallery (WhatsApp)
+            </a>
+            <button class="bottom-btn btn-share-bottom" id="share-btn-bottom" aria-label="Share Guide Link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+              Share Guide Link
+            </button>
+          </div>
+          <div style="margin-top: 14px; font-size: 0.85rem;">
+            <a href="flyer.html" style="color: var(--primary); font-weight: 700; text-decoration: none; border-bottom: 1.5px solid var(--accent);">View Printable Flyer Page</a>
+          </div>
+        </section>
+
+        <!-- Footer Address Details & Timings (Mobile Only) -->
+        <footer class="info-footer mobile-footer-only" id="main-footer">
+          <p class="working-hours-note">Working Hours:</p>
+          <p style="font-size: 0.8rem; margin-bottom: 8px; font-weight: 500;">Mon-Sat: 9am – 8pm | Sun: 10am – 2:30pm</p>
+          <p class="address-note">Suite A-126, 1st Floor, Unitech Arcadia Market, Sector 49, Gurugram, Haryana</p>
+          <p style="margin-top: 12px; font-size: 0.88rem; font-weight: 600;">Need Help? <a href="tel:+919592153824">Call +91 95921 53824</a></p>
+        </footer>
+
+      </div> <!-- Close .main-column -->
+    </div> <!-- Close .main-layout-grid -->
+  </div> <!-- Close .app-container -->
+
+  <!-- Shared Interactivity Script -->
+  <script src="script.js"></script>
+</body>
+</html>
